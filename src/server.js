@@ -10,7 +10,7 @@ const { forwardMessage } = require('./forward');
 const { isAllowed, parseAllowedFrom, toE164 } = require('./e164');
 
 /**
- * notify-inbound
+ * sms-inbound
  *
  * A thin, secure inbound-SMS webhook forwarder. It RECEIVES an inbound SMS from
  * a provider webhook, authenticates it, checks a sender allowlist, and FORWARDS
@@ -151,7 +151,7 @@ if (require.main === module) {
   const app = createApp();
   app.listen(port, () => {
     // eslint-disable-next-line no-console
-    console.log(`notify-inbound listening on :${port} (provider=${process.env.INBOUND_PROVIDER || 'twilio'})`);
+    console.log(`sms-inbound listening on :${port} (provider=${process.env.INBOUND_PROVIDER || 'twilio'})`);
   });
 }
 

@@ -1,4 +1,4 @@
-# notify-inbound
+# sms-inbound
 
 A thin, secure **inbound-SMS webhook forwarder**.
 
@@ -32,7 +32,7 @@ receive-and-forward in its own tiny, boring service means:
       │
       ▼
 ┌───────────────┐   webhook    ┌──────────────────┐   POST { from, body,   ┌──────────┐
-│  SMS provider │ ───────────► │  notify-inbound  │ ───── receivedAt } ───► │ your app │
+│  SMS provider │ ───────────► │  sms-inbound  │ ───── receivedAt } ───► │ your app │
 │ (Twilio / GW) │              │                  │                        └──────────┘
 └───────────────┘              │ 1. verify auth   │
                                │ 2. allowlist     │
@@ -64,8 +64,8 @@ The forwarded payload is always:
 Requires Node 18+ (uses the built-in `fetch` and `node:test`).
 
 ```bash
-git clone <this-repo> notify-inbound
-cd notify-inbound
+git clone <this-repo> sms-inbound
+cd sms-inbound
 npm install
 cp .env.example .env      # then edit .env
 npm test                  # run the test suite
@@ -170,7 +170,7 @@ curl -sS -X POST http://localhost:3000/inbound \
 ## Project layout
 
 ```
-notify-inbound/
+sms-inbound/
 ├── src/
 │   ├── server.js            # Express app: verify → allowlist → fire-and-forget forward
 │   ├── forward.js           # POSTs { from, body, receivedAt } to FORWARD_URL (never throws)

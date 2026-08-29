@@ -1,5 +1,5 @@
 {
-  "name": "notify-inbound",
+  "name": "sms-inbound",
   "version": "1.0.0",
   "description": "A thin, secure inbound-SMS webhook forwarder. Receives an inbound SMS from a provider and forwards the raw message to a configured app URL. Does not interpret commands.",
   "main": "src/server.js",
